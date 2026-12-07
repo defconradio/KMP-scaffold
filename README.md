@@ -2,7 +2,34 @@
 
 ![CI](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml/badge.svg)
 
-A production-ready Kotlin Multiplatform scaffold designed for scalability, featuring **Clean Architecture**, **MVVM**, and modern KMP libraries.
+A production-ready Kotlin Multiplatform scaffold designed for scalability, featuring **Clean Architecture**, **MVVM**, and modern KMP libraries. This is the baseline scaffold; `apagar-org` builds the production app on top of it. It implements the first three domains of the **GH-600 Agentic AI Systems** study guide. Reference study guide: [GH-600 Public Study Guide gist](https://gist.github.com/defconradio/e4941d7577cbd1e2a1b0ccf346515f74).
+
+## GH-600 Domain Status
+
+| Domain | Status | Repository evidence |
+|---|---|---|
+| **Domain 1: Prepare Agent Architecture and SDLC Processes** | ✅ Implemented | [Copilot instructions](.github/copilot-instructions.md), [KMP instructions](.github/instructions/kmp-architecture.instructions.md), [PR template](.github/pull_request_template.md), [CI workflow](.github/workflows/ci.yml), [Domain 1 guide](docs/GH-600-Domain-1-SDLC-Guide.md) |
+| **Domain 2: Implement Tool Use and Environment Interaction** | ✅ Implemented | [Implementer agent](.github/agents/kmp-implementer.agent.md), [Reviewer agent](.github/agents/kmp-reviewer.agent.md), [Use-case skill](.github/skills/new-usecase/SKILL.md), [KMP debugging skill](.github/skills/kmp-gradle-debugging/SKILL.md), [Cloud setup](.github/workflows/copilot-setup-steps.yml), [Domain 2 guide](docs/GH-600-Domain-2-Tools-Environment-Guide.md), [Domain 2 plan](docs/plans/kmp-scaffold-domain2-plan.md) |
+| **Domain 3: Manage Memory, State, and Execution** | ✅ Implemented | [State instructions](.github/instructions/state-persistence.instructions.md), [Session recovery skill](.github/skills/session-state-recovery/SKILL.md), [Durable handoff workflow](.github/workflows/durable-state.yml), [SDK examples](docs/examples/sdk-session-persistence.md), [Domain 3 guide](docs/GH-600-Domain-3-Memory-State-Guide.md), [Domain 3 plan](docs/plans/kmp-scaffold-domain3-plan.md) |
+| **Domain 4: Evaluation, Error Analysis, and Tuning** | ⬜ Planned | Test evidence, scans, workflow artifacts, root-cause analysis, prompt/tool/environment tuning |
+| **Domain 5: Orchestrate Multi-Agent Coordination** | ⬜ Planned | `/fleet`, matrix jobs, agent handoffs, conflict prevention, artifact-based consolidation |
+| **Domain 6: Implement Guardrails and Accountability** | ⬜ Planned | Branch protection, least privilege, hooks, approvals, audit logs, security scans |
+
+### Domain 1–3 Todo / Roadmap
+
+- [x] Repository-wide Copilot instructions
+- [x] Path-specific KMP architecture instructions
+- [x] Pull request template with risk and validation evidence
+- [x] CI with concurrency controls and target builds
+- [x] Custom implementer and reviewer agents
+- [x] Reusable use-case skill
+- [x] KMP Gradle debugging skill
+- [x] Copilot cloud environment setup workflow
+- [x] Memory/session handoff conventions and durable-state workflow (Domain 3)
+- [ ] Add the resumable session-state Kotlin slice (`apagar-org` carries it today)
+- [ ] Add evaluation artifacts and root-cause run reports (Domain 4)
+- [ ] Add multi-agent orchestration examples and matrix workflow (Domain 5)
+- [ ] Add repository hooks and stricter guardrail checks (Domain 6)
 
 ## 🚀 Key Features
 

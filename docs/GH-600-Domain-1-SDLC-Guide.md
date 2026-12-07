@@ -3,8 +3,10 @@
 > **Target Profile:** `defconradio`  
 > **Standard:** GH-600: Developing in Agentic AI Systems — Domain 1 (Prepare Agent Architecture and SDLC Processes)  
 > **Applicable Repositories:**  
+> - `defconradio/KMP-scaffold` (this repo — baseline Kotlin Multiplatform Clean Architecture / MVVM scaffold)
+> - `defconradio/apagar-org` (Kotlin Multiplatform Clean Architecture / MVVM)
 > - `defconradio/bip-frost-dkg` (Python 3.12 Normative Cryptographic Reference)
-> - `defconradio/KMP-scaffold` (Kotlin Multiplatform Clean Architecture / MVVM)
+> **Reference:** [GH-600 Public Study Guide §2](https://gist.github.com/defconradio/e4941d7577cbd1e2a1b0ccf346515f74#2-domain-1-prepare-agent-architecture-and-sdlc-processes)
 
 ---
 
@@ -93,9 +95,9 @@ When bootstrapping Domain 1 in any repository, establish this uniform layout:
 ├── docs/
 │   ├── plans/
 │   │   └── <task>-plan.md                      # Durable reviewable intent before edits
+│   ├── GH-600-Domain-<n>-<topic>-Guide.md      # Per-domain reference guide
 │   └── protect-master-ruleset.json             # Branch ruleset policy schema
-├── SDLC.scp                                    # Architecture & SDLC map
-└── README.md                                   # Project documentation
+└── README.md                                   # Project documentation (domain status table)
 ```
 
 ---
@@ -114,16 +116,21 @@ When bootstrapping Domain 1 in any repository, establish this uniform layout:
   - Requires unit tests covering happy-path, recovery, and faulty-party blame.
 * **Status Check Gate:** `validate-chilldkg`.
 
-### B. Kotlin Multiplatform Repository (`KMP-scaffold`)
+### B. This repository (`KMP-scaffold`) — the baseline scaffold, single gate
 
 * **Repository Instructions (`.github/copilot-instructions.md`):**
   - Defines Clean Architecture + MVVM, Koin DI, Ktor, Napier, and Compose Multiplatform.
-  - Forbids committing signing keys, `local.properties`, credentials, or `*.scp` files.
-  - Enforces domain purity (pure Kotlin without Android/Ktor dependencies).
-* **Path Instructions (`.github/instructions/kmp-architecture.instructions.md`):**
-  - Applies to `{shared/**,composeApp/**}`.
-  - Enforces pure Kotlin domain use-cases and immutable `StateFlow<UiState>` in ViewModels.
-* **Status Check Gate:** `build`.
+  - Forbids committing signing keys, keystores, `local.properties`, credentials, or `*.scp` files.
+  - Enforces domain purity (pure Kotlin without Android/Ktor dependencies) for `shared/**`.
+* **Path Instructions:** `kmp-architecture.instructions.md` (Domain 1 era, applies to
+  `{shared/**,composeApp/**}`, pure Kotlin use-cases, immutable `StateFlow<UiState>`) plus
+  `state-persistence.instructions.md` (Domain 3 era) — each scoped with `applyTo`.
+* **PR template (`.github/pull_request_template.md`):** requires Risk Notes and Validation
+  Evidence on every PR.
+* **CI (`.github/workflows/ci.yml`):** least-privilege `contents: read` and
+  `concurrency: cancel-in-progress: true`.
+* **Status Check Gate:** `build` — enforced by `docs/protect-master-ruleset.json`.
+  (`build-and-test-wasm` is an apagar-org gate; this scaffold keeps a single job.)
 
 ---
 
@@ -209,5 +216,6 @@ Copy and paste the `.github/pull_request_template.md` content into the PR descri
    - Restrict deletions
    - Block force pushes
    - Require a pull request before merging (1 review, dismiss stale approvals, require last push approval)
-   - Require status checks to pass (`build` or `validate-chilldkg`)
+   - Require status checks to pass (`build` here;
+     `build-and-test-wasm` for apagar-org, `validate-chilldkg` for `bip-frost-dkg`)
 6. Save changes.
