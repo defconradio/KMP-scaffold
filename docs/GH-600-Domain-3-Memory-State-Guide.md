@@ -210,7 +210,7 @@ KMP-scaffold/
     ├── examples/
     │   └── sdk-session-persistence.md            # TS/Python resume snippets
     ├── plans/
-    │   └── kmp-scaffold-domain3-plan.md          # Durable plan artifact
+    │   └── gh-600-domain-3-plan.md          # Durable plan artifact
     └── GH-600-Domain-3-Memory-State-Guide.md     # This guide
 ```
 
