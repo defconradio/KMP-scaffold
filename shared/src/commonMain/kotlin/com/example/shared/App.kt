@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.NavHost
@@ -26,7 +27,7 @@ import com.example.shared.presentation.ui.theme.AppTheme
 import org.koin.compose.KoinContext
 
 @Composable
-fun App() {
+fun App(modifier: Modifier = Modifier) {
     KoinContext {
         AppTheme {
             val navController = rememberNavController()
@@ -44,26 +45,13 @@ fun App() {
             }
 
             Scaffold(
+                modifier = modifier,
                 containerColor = MaterialTheme.colorScheme.background,
                 bottomBar = {
-                    NavigationBar(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        contentColor = MaterialTheme.colorScheme.onSurface,
-                    ) {
-                        TopLevelDestination.entries.forEach { destination ->
-                            val selected = currentDestination?.hierarchy?.any {
-                                it.hasRoute(destination.route::class)
-                            } == true
-                            NavigationBarItem(
-                                icon = {
-                                    Icon(destination.icon, contentDescription = destination.title)
-                                },
-                                label = { Text(destination.title) },
-                                selected = selected,
-                                onClick = { navigateToTab(destination.route) },
-                            )
-                        }
-                    }
+                    AppBottomBar(
+                        currentDestination = currentDestination,
+                        onSelectDestination = ::navigateToTab,
+                    )
                 },
             ) { paddingValues ->
                 NavHost(
@@ -96,3 +84,29 @@ fun App() {
         }
     }
 }
+
+@Composable
+private fun AppBottomBar(
+    currentDestination: NavDestination?,
+    onSelectDestination: (AppRoute) -> Unit,
+) {
+    NavigationBar(
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        TopLevelDestination.entries.forEach { destination ->
+            val selected = currentDestination?.hierarchy?.any {
+                it.hasRoute(destination.route::class)
+            } == true
+            NavigationBarItem(
+                icon = {
+                    Icon(destination.icon, contentDescription = destination.title)
+                },
+                label = { Text(destination.title) },
+                selected = selected,
+                onClick = { onSelectDestination(destination.route) },
+            )
+        }
+    }
+}
+
