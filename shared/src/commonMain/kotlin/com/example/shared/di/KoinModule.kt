@@ -1,10 +1,18 @@
 package com.example.shared.di
 
 import com.example.shared.data.repository.InMemoryEvaluationRecordRepository
+import com.example.shared.data.repository.InMemoryHandoffRepository
 import com.example.shared.domain.repository.EvaluationRecordRepository
+import com.example.shared.domain.repository.HandoffRepository
+import com.example.shared.domain.usecase.ConsolidateHandoffsUseCase
+import com.example.shared.domain.usecase.DetectOwnershipConflictsUseCase
 import com.example.shared.domain.usecase.DiagnoseRootCauseUseCase
+import com.example.shared.domain.usecase.EvaluatePreToolUseUseCase
+import com.example.shared.domain.usecase.ExtractGitPushUseCase
 import com.example.shared.domain.usecase.EvaluateRunUseCase
+import com.example.shared.domain.usecase.PlanOrchestrationUseCase
 import com.example.shared.domain.usecase.RecordEvaluationUseCase
+import com.example.shared.domain.usecase.SelectGuardrailControlUseCase
 import com.example.shared.presentation.home.HomeViewModel
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
@@ -53,6 +61,17 @@ val appModule = module {
     factory { DiagnoseRootCauseUseCase() }
     factory { EvaluateRunUseCase(diagnoseRootCause = get()) }
     factory { RecordEvaluationUseCase(repository = get(), evaluateRun = get()) }
+
+    // GH-600 Domain 5: multi-agent coordination and durable handoffs
+    single<HandoffRepository> { InMemoryHandoffRepository() }
+    factory { DetectOwnershipConflictsUseCase() }
+    factory { PlanOrchestrationUseCase() }
+    factory { ConsolidateHandoffsUseCase() }
+
+    // GH-600 Domain 6: guardrails and accountability
+    factory { ExtractGitPushUseCase() }
+    factory { EvaluatePreToolUseUseCase(extractGitPush = get()) }
+    factory { SelectGuardrailControlUseCase() }
 
     // Reference MVVM ViewModel (lifecycle-scoped via koin-compose-viewmodel)
     viewModelOf(::HomeViewModel)
