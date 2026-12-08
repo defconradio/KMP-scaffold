@@ -117,18 +117,18 @@ android {
     }
 }
 
-// GH-600 Domain 4 lint signal: generic detekt with its default rules.
+// GH-600 Domain 4 lint signal: generic detekt + Compose ruleset with zero baseline debt.
 detekt {
     buildUponDefaultConfig = true
     parallel = true
     config.setFrom(rootProject.files("config/detekt/detekt.yml"))
-    // Standard adoption pattern: baseline existing findings so the gate passes today and fails only
-    // on new debt. Regenerate with `./gradlew :shared:detektBaseline`.
+    // Intentionally empty baseline per Domain 4 policy: fix findings rather than suppressing them.
     baseline = rootProject.file("config/detekt/detekt-baseline.xml")
     // The detekt plugin does not auto-discover Kotlin Multiplatform source sets; point it at them.
     source.setFrom(
         files(
             "src/commonMain/kotlin",
+            "src/commonTest/kotlin",
             "src/androidMain/kotlin",
             "src/iosMain/kotlin",
             "src/jvmMain/kotlin",
@@ -136,3 +136,8 @@ detekt {
         )
     )
 }
+
+dependencies {
+    detektPlugins(libs.compose.rules.detekt)
+}
+
