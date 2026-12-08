@@ -6,7 +6,7 @@ This repository is a production-ready Kotlin Multiplatform (KMP) scaffold with C
 - **Multiplatform Structure:**
   - `shared/`: Cross-platform core with Clean Architecture layers:
     - `domain/`: Pure Kotlin business logic (entities, use cases, repository interfaces). No UI or platform framework dependencies.
-    - `data/`: Network clients (Ktor 3.0.1), persistence (DataStore), DTOs, and repository implementations.
+    - `data/`: Network clients (Ktor 3.6.2), persistence (DataStore), DTOs, and repository implementations.
     - `presentation/`: UI state holders (ViewModels, `StateFlow`).
     - `di/`: Dependency injection modules using Koin 4.0.0 (`CommonModule.kt`, `platformModule`).
   - `composeApp/`: JetBrains Compose Multiplatform UI targeting Android, Desktop JVM, and Wasm (Web).
@@ -14,7 +14,7 @@ This repository is a production-ready Kotlin Multiplatform (KMP) scaffold with C
   - `desktopApp/`: Desktop JVM runner.
   - `serverApp/`: Optional backend service.
 - **Tech Stack & Toolchain:**
-  - Kotlin 2.1.20, Java JDK 21 (Toolchain enforced), Gradle wrapper.
+  - Kotlin 2.3.21, Java JDK 21 (Toolchain enforced), Gradle wrapper.
   - Logging via Napier (`initLogger()`).
   - Resources via Compose Multiplatform Resources (`Res`).
 

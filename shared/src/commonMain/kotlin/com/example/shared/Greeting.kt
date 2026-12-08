@@ -1,5 +1,6 @@
 package com.example.shared
 
-class Greeting {
-    fun greeting(): String = "Hello from commonMain!"
+/** Sample shared value used by [GreetingTest] to prove commonMain code runs on every target. */
+object Greeting {
+    const val MESSAGE: String = "Hello from commonMain!"
 }

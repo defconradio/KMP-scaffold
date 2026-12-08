@@ -1,3 +1,7 @@
+// ARGB literals are the definition of the palette itself; the MagicNumber rule does not
+// apply to color constants.
+@file:Suppress("MagicNumber")
+
 package com.example.shared.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color

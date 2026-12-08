@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<!--
+  Empty by design: this scaffold ships with zero detekt findings, so no baseline entries are needed.
+  Keep this file present so the `:shared:detekt` baseline wiring resolves. When porting a project that
+  already has debt, regenerate with `./gradlew :shared:detektBaseline` and the gate will then fail
+  only on *new* findings.
+-->
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+  </CurrentIssues>
+</SmellBaseline>
