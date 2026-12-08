@@ -34,6 +34,9 @@
         "required_status_checks": [
           {
             "context": "build"
+          },
+          {
+            "context": "quality-gate / quality-gate"
           }
         ]
       }
