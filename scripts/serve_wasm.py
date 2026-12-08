@@ -2,12 +2,13 @@
 """Local HTTP server for testing Compose Multiplatform Wasm builds with COOP/COEP headers."""
 import argparse
 import http.server
-import os
 import socketserver
 import sys
+from pathlib import Path
 
-DEV_DIR = "composeApp/build/dist/wasmJs/developmentExecutable"
-PROD_DIR = "composeApp/build/dist/wasmJs/productionExecutable"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEV_DIR = REPO_ROOT / "composeApp/build/dist/wasmJs/developmentExecutable"
+PROD_DIR = REPO_ROOT / "composeApp/build/dist/wasmJs/productionExecutable"
 
 
 class CrossOriginIsolatedHandler(http.server.SimpleHTTPRequestHandler):
@@ -37,7 +38,7 @@ def main():
     args = parser.parse_args()
 
     directory = PROD_DIR if args.prod else DEV_DIR
-    if not os.path.exists(directory):
+    if not directory.is_dir():
         task = (
             ":composeApp:wasmJsBrowserDistribution"
             if args.prod
@@ -64,4 +65,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
