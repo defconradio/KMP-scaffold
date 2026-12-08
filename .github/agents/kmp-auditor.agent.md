@@ -17,7 +17,7 @@ Check specifically:
 - no workflow writes a secret, keystore, `local.properties` value, or `.scp` content into a report,
   artifact, or job summary
 - `docs/ruleset.json` still requires `build` and `quality-gate / quality-gate`, and `bypass_actors`
-  stays empty
+  is restricted to Repository admin (`actor_id: 5`, `RepositoryRole`) or empty
 - hook config entries are `bash`/`command` (not `powershell`-only) and matchers are valid regexes
 - artifacts upload with `if-no-files-found: error` where the run must fail loudly
 

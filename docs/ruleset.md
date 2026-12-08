@@ -66,7 +66,7 @@ never edit or weaken the ruleset to clear the block.
 
 ## 4. What must never happen
 
-- `bypass_actors` gaining an entry, or a required context removed to unblock a PR.
+- Non-admin entries (agents, bots, write teams) added to `bypass_actors`, or a required context removed to unblock a PR.
 - A scanner (detekt, CodeQL) disabled or baseline-suppressed to go green.
 - A keystore, token, `local.properties` value, or `*.scp` content written into any hook, report,
   artifact, or job summary.

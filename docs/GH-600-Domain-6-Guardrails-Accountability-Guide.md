@@ -51,7 +51,8 @@ at.
 
 - Issues define work · branches isolate · PRs review · checks validate.
 - **Ruleset:** `docs/ruleset.json` requires `build` and `quality-gate / quality-gate`, 1 approving
-  review, stale dismissal, last-push approval, review-thread resolution, **no bypass actors**.
+  review, stale dismissal, last-push approval, review-thread resolution, and restricts bypass to
+  **Repository admin only** (`actor_id: 5`, `RepositoryRole`).
 - **Workflow approval:** when Copilot pushes workflow changes, the run waits for **"Approve and run
   workflows"**. That pause is a control working, not a broken build.
 - **Audit-log events** answer "who deleted that artifact?" → `artifact.destroy`.
