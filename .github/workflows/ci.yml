@@ -19,32 +19,63 @@ jobs:
     name: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: wrapper
 
       - name: Build Android App
-        run: ./gradlew :androidApp:assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
+        run: ./gradlew :androidApp:assembleDebug --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
 
       - name: Build Shared Module (Wasm & JVM)
-        run: ./gradlew :shared:assemble --no-daemon -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
+        run: ./gradlew :shared:assemble --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
 
       - name: Build Web App (Wasm)
-        run: ./gradlew :composeApp:wasmJsBrowserDistribution --no-daemon -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
+        run: ./gradlew :composeApp:wasmJsBrowserDistribution --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
 
       - name: Run Tests (JVM & Android)
-        run: ./gradlew :shared:jvmTest :shared:testDebugUnitTest --no-daemon -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
+        run: ./gradlew :shared:jvmTest :shared:testDebugUnitTest --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
+
+      # GH-600 Domain 4 "workflow artifacts" signal: keep test evidence retrievable so a failed run
+      # can be evaluated from the report instead of re-run to reproduce it.
+      - name: Upload test evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            shared/build/reports/tests
+            shared/build/test-results
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Run Tests (Wasm)
         run: |
           export CHROME_BIN=$(which google-chrome || which chromium-browser || which chromium)
-          ./gradlew :shared:wasmJsBrowserTest --no-daemon -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
+          ./gradlew :shared:wasmJsBrowserTest --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
+
+  quality-gate:
+    name: quality-gate
+    # A called reusable workflow cannot exceed the caller's token permissions, so grant
+    # pull-requests: write here for the PR-comment signal (otherwise it is capped and no-ops).
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ./.github/workflows/quality-gate.yml
+    with:
+      # GH-600 Domain 4 lint signal: detekt with its default rules and no baseline debt, so any
+      # finding fails the gate.
+      apagar_lint: ./gradlew :shared:detekt --no-daemon --max-workers=2
+      # The gate enforces: any finding at all fails the job.
+      apagar_fail_on_error: true
+      apagar_setup_java: true
+      # Surface the evidence report on the PR (Domain 4 PR-comment signal).
+      apagar_comment: true

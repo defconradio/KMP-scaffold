@@ -1,5 +1,10 @@
 package com.example.shared.di
 
+import com.example.shared.data.repository.InMemoryEvaluationRecordRepository
+import com.example.shared.domain.repository.EvaluationRecordRepository
+import com.example.shared.domain.usecase.DiagnoseRootCauseUseCase
+import com.example.shared.domain.usecase.EvaluateRunUseCase
+import com.example.shared.domain.usecase.RecordEvaluationUseCase
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
 import org.koin.core.KoinApplication
@@ -29,6 +34,14 @@ fun initLogger() {
 
 // Shared application dependencies (repositories, use cases, view models)
 val appModule = module {
+    // GH-600 Domain 4: durable evaluation evidence
+    single<EvaluationRecordRepository> { InMemoryEvaluationRecordRepository() }
+
+    // GH-600 Domain 4: evaluation, error analysis, and tuning
+    factory { DiagnoseRootCauseUseCase() }
+    factory { EvaluateRunUseCase(diagnoseRootCause = get()) }
+    factory { RecordEvaluationUseCase(repository = get(), evaluateRun = get()) }
+
     // single { MyRepository(get()) }
     // factory { MyViewModel(get()) }
 }

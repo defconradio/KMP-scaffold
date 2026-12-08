@@ -6,7 +6,6 @@ import kotlin.test.assertTrue
 class GreetingTest {
     @Test
     fun testGreeting() {
-        val g = Greeting()
-        assertTrue(g.greeting().contains("Hello"))
+        assertTrue(Greeting.MESSAGE.contains("Hello"))
     }
 }

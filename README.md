@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml/badge.svg)
 
-A production-ready Kotlin Multiplatform scaffold designed for scalability, featuring **Clean Architecture**, **MVVM**, and modern KMP libraries. This is the baseline scaffold; `apagar-org` builds the production app on top of it. It implements the first three domains of the **GH-600 Agentic AI Systems** study guide. Reference study guide: [GH-600 Public Study Guide gist](https://gist.github.com/defconradio/e4941d7577cbd1e2a1b0ccf346515f74).
+A production-ready Kotlin Multiplatform scaffold designed for scalability, featuring **Clean Architecture**, **MVVM**, and modern KMP libraries. This is the baseline scaffold; `apagar-org` builds the production app on top of it. It implements the first four domains of the **GH-600 Agentic AI Systems** study guide. Reference study guide: [GH-600 Public Study Guide gist](https://gist.github.com/defconradio/e4941d7577cbd1e2a1b0ccf346515f74).
 
 ## GH-600 Domain Status
 
@@ -11,11 +11,11 @@ A production-ready Kotlin Multiplatform scaffold designed for scalability, featu
 | **Domain 1: Prepare Agent Architecture and SDLC Processes** | ✅ Implemented | [Copilot instructions](.github/copilot-instructions.md), [KMP instructions](.github/instructions/kmp-architecture.instructions.md), [PR template](.github/pull_request_template.md), [CI workflow](.github/workflows/ci.yml), [Domain 1 guide](docs/GH-600-Domain-1-SDLC-Guide.md) |
 | **Domain 2: Implement Tool Use and Environment Interaction** | ✅ Implemented | [Implementer agent](.github/agents/kmp-implementer.agent.md), [Reviewer agent](.github/agents/kmp-reviewer.agent.md), [Use-case skill](.github/skills/new-usecase/SKILL.md), [KMP debugging skill](.github/skills/kmp-gradle-debugging/SKILL.md), [Cloud setup](.github/workflows/copilot-setup-steps.yml), [Domain 2 guide](docs/GH-600-Domain-2-Tools-Environment-Guide.md), [Domain 2 plan](docs/plans/gh-600-domain-2-plan.md) |
 | **Domain 3: Manage Memory, State, and Execution** | ✅ Implemented | [State instructions](.github/instructions/state-persistence.instructions.md), [Session recovery skill](.github/skills/session-state-recovery/SKILL.md), [Durable handoff workflow](.github/workflows/durable-state.yml), [SDK examples](docs/examples/sdk-session-persistence.md), [Domain 3 guide](docs/GH-600-Domain-3-Memory-State-Guide.md), [Domain 3 plan](docs/plans/gh-600-domain-3-plan.md) |
-| **Domain 4: Evaluation, Error Analysis, and Tuning** | ⬜ Planned | Test evidence, scans, workflow artifacts, root-cause analysis, prompt/tool/environment tuning |
+| **Domain 4: Evaluation, Error Analysis, and Tuning** | ✅ Implemented | [Quality gate action](.github/actions/evaluate/action.yml), [reusable gate workflow](.github/workflows/quality-gate.yml), [CodeQL](.github/workflows/codeql.yml), [Dependabot](.github/dependabot.yml), [detekt config](config/detekt/detekt.yml), [eval instructions](.github/instructions/evaluation-tuning.instructions.md), [triage skill](.github/skills/root-cause-triage/SKILL.md), [Domain 4 guide](docs/GH-600-Domain-4-Evaluation-Guide.md), [Domain 4 plan](docs/plans/gh-600-domain-4-plan.md) |
 | **Domain 5: Orchestrate Multi-Agent Coordination** | ⬜ Planned | `/fleet`, matrix jobs, agent handoffs, conflict prevention, artifact-based consolidation |
 | **Domain 6: Implement Guardrails and Accountability** | ⬜ Planned | Branch protection, least privilege, hooks, approvals, audit logs, security scans |
 
-### Domain 1–3 Todo / Roadmap
+### Domain 1–4 Todo / Roadmap
 
 - [x] Repository-wide Copilot instructions
 - [x] Path-specific KMP architecture instructions
@@ -27,7 +27,7 @@ A production-ready Kotlin Multiplatform scaffold designed for scalability, featu
 - [x] Copilot cloud environment setup workflow
 - [x] Memory/session handoff conventions and durable-state workflow (Domain 3)
 - [ ] Add the resumable session-state Kotlin slice (`apagar-org` carries it today)
-- [ ] Add evaluation artifacts and root-cause run reports (Domain 4)
+- [x] Evaluation artifacts, root-cause run reports, and the quality gate (Domain 4)
 - [ ] Add multi-agent orchestration examples and matrix workflow (Domain 5)
 - [ ] Add repository hooks and stricter guardrail checks (Domain 6)
 
@@ -35,7 +35,7 @@ A production-ready Kotlin Multiplatform scaffold designed for scalability, featu
 
 *   **Architecture:** Clean Architecture + MVVM (Model-View-ViewModel)
 *   **Dependency Injection:** [Koin](https://insert-koin.io/) (v4.0.0)
-*   **Networking:** [Ktor](https://ktor.io/) (v3.0.1) with ContentNegotiation & Serialization
+*   **Networking:** [Ktor](https://ktor.io/) (v3.6.2) with ContentNegotiation & Serialization
 *   **Logging:** [Napier](https://github.com/AAkira/Napier) (v2.7.1)
 *   **Resources:** [JetBrains Compose Multiplatform Resources](https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-resources.html) (Shared Strings, Images, Fonts)
 *   **Persistence:** [AndroidX DataStore](https://developer.android.com/topic/libraries/architecture/datastore) (Preferences)
