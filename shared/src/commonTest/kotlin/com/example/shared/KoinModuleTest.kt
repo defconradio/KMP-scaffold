@@ -1,6 +1,7 @@
 package com.example.shared
 
 import com.example.shared.di.initKoin
+import com.example.shared.presentation.home.HomeViewModel
 import io.ktor.client.HttpClient
 import kotlinx.serialization.json.Json
 import org.koin.core.context.stopKoin
@@ -19,9 +20,11 @@ class KoinModuleTest {
         val koinApp = initKoin {}
         val json: Json = koinApp.koin.get()
         val httpClient: HttpClient = koinApp.koin.get()
+        val homeViewModel: HomeViewModel = koinApp.koin.get()
 
         assertNotNull(json)
         assertNotNull(httpClient)
+        assertNotNull(homeViewModel)
         httpClient.close()
     }
 }
