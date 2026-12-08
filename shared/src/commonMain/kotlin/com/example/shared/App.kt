@@ -11,75 +11,86 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.shared.presentation.navigation.Screen
+import com.example.shared.presentation.navigation.AppRoute
+import com.example.shared.presentation.navigation.TopLevelDestination
+import com.example.shared.presentation.ui.screens.ScreenA
+import com.example.shared.presentation.ui.screens.ScreenB
+import com.example.shared.presentation.ui.screens.ScreenC
 import com.example.shared.presentation.ui.theme.AppTheme
-import com.example.shared.screens.ScreenA
-import com.example.shared.screens.ScreenB
-import com.example.shared.screens.ScreenC
+import org.koin.compose.KoinContext
 
 @Composable
 fun App() {
-    AppTheme {
-        val navController = rememberNavController()
-        val navBackStackEntry by navController.currentBackStackEntryAsState()
-        val currentRoute = navBackStackEntry?.destination?.route
+    KoinContext {
+        AppTheme {
+            val navController = rememberNavController()
+            val navBackStackEntry by navController.currentBackStackEntryAsState()
+            val currentDestination = navBackStackEntry?.destination
 
-        fun navigateToTab(screen: Screen) {
-            navController.navigate(screen.route) {
-                popUpTo(Screen.Home.route) {
-                    saveState = true
+            fun navigateToTab(route: AppRoute) {
+                navController.navigate(route) {
+                    popUpTo<AppRoute.Home> {
+                        saveState = true
+                    }
+                    launchSingleTop = true
+                    restoreState = true
                 }
-                launchSingleTop = true
-                restoreState = true
             }
-        }
 
-        Scaffold(
-            containerColor = MaterialTheme.colorScheme.background,
-            bottomBar = {
-                NavigationBar(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = MaterialTheme.colorScheme.onSurface
+            Scaffold(
+                containerColor = MaterialTheme.colorScheme.background,
+                bottomBar = {
+                    NavigationBar(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                    ) {
+                        TopLevelDestination.entries.forEach { destination ->
+                            val selected = currentDestination?.hierarchy?.any {
+                                it.hasRoute(destination.route::class)
+                            } == true
+                            NavigationBarItem(
+                                icon = {
+                                    Icon(destination.icon, contentDescription = destination.title)
+                                },
+                                label = { Text(destination.title) },
+                                selected = selected,
+                                onClick = { navigateToTab(destination.route) },
+                            )
+                        }
+                    }
+                },
+            ) { paddingValues ->
+                NavHost(
+                    navController = navController,
+                    startDestination = AppRoute.Home,
+                    modifier = Modifier
+                        .padding(paddingValues)
+                        .fillMaxSize(),
                 ) {
-                    Screen.bottomBarItems.forEach { screen ->
-                        NavigationBarItem(
-                            icon = { Icon(screen.icon, contentDescription = screen.title) },
-                            label = { Text(screen.title) },
-                            selected = currentRoute == screen.route,
-                            onClick = { navigateToTab(screen) }
+                    composable<AppRoute.Home> {
+                        ScreenA(onNavigateToTrade = { navigateToTab(AppRoute.Trade) })
+                    }
+                    composable<AppRoute.Trade> {
+                        ScreenB(
+                            onNavigateToProfile = { navigateToTab(AppRoute.Profile) },
+                            onNavigateBack = { navigateToTab(AppRoute.Home) },
                         )
                     }
-                }
-            }
-        ) { paddingValues ->
-            NavHost(
-                navController = navController,
-                startDestination = Screen.Home.route,
-                modifier = Modifier
-                    .padding(paddingValues)
-                    .fillMaxSize()
-            ) {
-                composable(Screen.Home.route) {
-                    ScreenA(onNavigateToTrade = { navigateToTab(Screen.Trade) })
-                }
-                composable(Screen.Trade.route) {
-                    ScreenB(
-                        onNavigateToProfile = { navigateToTab(Screen.Profile) },
-                        onNavigateBack = { navigateToTab(Screen.Home) }
-                    )
-                }
-                composable(Screen.Profile.route) {
-                    ScreenC(
-                        onNavigateToHome = { navigateToTab(Screen.Home) },
-                        onNavigateBack = { navigateToTab(Screen.Trade) }
-                    )
-                }
-                composable(Screen.Settings.route) {
-                    ScreenA(onNavigateToTrade = { navigateToTab(Screen.Trade) })
+                    composable<AppRoute.Profile> {
+                        ScreenC(
+                            onNavigateToHome = { navigateToTab(AppRoute.Home) },
+                            onNavigateBack = { navigateToTab(AppRoute.Trade) },
+                        )
+                    }
+                    composable<AppRoute.Settings> {
+                        ScreenA(onNavigateToTrade = { navigateToTab(AppRoute.Trade) })
+                    }
                 }
             }
         }

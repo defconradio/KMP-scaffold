@@ -2,9 +2,11 @@ package com.example.shared.data.repository
 
 import com.example.shared.domain.model.EvaluationRecord
 import com.example.shared.domain.repository.EvaluationRecordRepository
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
- * In-memory [EvaluationRecordRepository] used for single-process evaluation and tests.
+ * Thread-safe in-memory [EvaluationRecordRepository] used for single-process evaluation and tests.
  *
  * Durable evidence for humans and other agents belongs in GitHub artifacts (uploads, PR comments,
  * job summaries) — this keeps only the latest snapshot per key so a workflow step can compare the
@@ -12,11 +14,16 @@ import com.example.shared.domain.repository.EvaluationRecordRepository
  */
 class InMemoryEvaluationRecordRepository : EvaluationRecordRepository {
 
+    private val mutex = Mutex()
     private val records = mutableMapOf<String, EvaluationRecord>()
 
     override suspend fun save(record: EvaluationRecord) {
-        records[record.key] = record
+        mutex.withLock {
+            records[record.key] = record
+        }
     }
 
-    override suspend fun latest(key: String): EvaluationRecord? = records[key]
+    override suspend fun latest(key: String): EvaluationRecord? = mutex.withLock {
+        records[key]
+    }
 }

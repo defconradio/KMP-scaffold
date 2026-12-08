@@ -1,4 +1,4 @@
-package com.example.shared.screens
+package com.example.shared.presentation.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,12 +13,12 @@ import androidx.compose.ui.Modifier
 fun ScreenB(
     onNavigateToProfile: () -> Unit,
     onNavigateBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text("This is Screen B")
         Button(onClick = onNavigateToProfile) {
@@ -29,3 +29,4 @@ fun ScreenB(
         }
     }
 }
+

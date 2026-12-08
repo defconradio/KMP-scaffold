@@ -5,10 +5,12 @@ import com.example.shared.domain.repository.EvaluationRecordRepository
 import com.example.shared.domain.usecase.DiagnoseRootCauseUseCase
 import com.example.shared.domain.usecase.EvaluateRunUseCase
 import com.example.shared.domain.usecase.RecordEvaluationUseCase
+import com.example.shared.presentation.home.HomeViewModel
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
 import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.module
 
@@ -27,9 +29,19 @@ fun initKoin() {
 
 /**
  * Initializes cross-platform Napier logging. Call once at app startup on each platform.
+ * Only installs [DebugAntilog] when [isDebug] is true so release builds do not emit debug logs.
+ */
+fun initLogger(isDebug: Boolean) {
+    if (isDebug) {
+        Napier.base(DebugAntilog())
+    }
+}
+
+/**
+ * Convenience zero-arg overload for Swift/Wasm entry points.
  */
 fun initLogger() {
-    Napier.base(DebugAntilog())
+    initLogger(isDebug = true)
 }
 
 // Shared application dependencies (repositories, use cases, view models)
@@ -42,6 +54,6 @@ val appModule = module {
     factory { EvaluateRunUseCase(diagnoseRootCause = get()) }
     factory { RecordEvaluationUseCase(repository = get(), evaluateRun = get()) }
 
-    // single { MyRepository(get()) }
-    // factory { MyViewModel(get()) }
+    // Reference MVVM ViewModel (lifecycle-scoped via koin-compose-viewmodel)
+    viewModelOf(::HomeViewModel)
 }
