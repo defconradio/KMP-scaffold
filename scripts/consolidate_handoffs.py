@@ -69,9 +69,14 @@ def validate(handoff: dict) -> list[str]:
     return problems
 
 
-def consolidate(handoffs: list[dict], roles: list[str], task: str) -> dict:
+def consolidate(
+    handoffs: list[dict],
+    roles: list[str],
+    task: str,
+    load_errors: list[str] | None = None,
+) -> dict:
     by_role: dict[str, dict] = {}
-    errors: list[str] = []
+    errors: list[str] = list(load_errors or [])
     for handoff in handoffs:
         problems = validate(handoff)
         if problems:
@@ -129,8 +134,7 @@ def main() -> int:
     args = parse_args()
     roles = [role.strip() for role in args.roles.split(",") if role.strip()]
     handoffs, load_errors = load_handoffs(pathlib.Path(args.dir))
-    result = consolidate(handoffs, roles, args.task)
-    result["errors"].extend(load_errors)
+    result = consolidate(handoffs, roles, args.task, load_errors=load_errors)
 
     report = render(result)
     out_path = pathlib.Path(args.out)

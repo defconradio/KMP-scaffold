@@ -44,6 +44,7 @@ class CoordinationTest {
         val reviewerPaths = AgentRole.REVIEWER.ownedPaths
         assertTrue(reviewerPaths.contains("shared/src/commonMain"))
         assertTrue(pathsOverlap("shared/src/commonMain", "shared/src/commonMain/kotlin"))
+        assertTrue(pathsOverlap("shared/src/commonMain/", "shared/src/commonMain/kotlin"))
         assertFalse(pathsOverlap(".github", "docs"))
         assertFalse(pathsOverlap("gradle", "androidApp"))
     }

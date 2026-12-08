@@ -11,28 +11,68 @@ import com.example.shared.domain.model.GitPush
  */
 class ExtractGitPushUseCase {
 
-    operator fun invoke(command: String): GitPush? {
-        val tokens = command.split(Regex("\\s+")).filter { it.isNotEmpty() }
-        val start = tokens.indexOfFirst { it == "git" }
-            .takeIf { it != -1 && tokens.getOrNull(it + 1) == "push" }
-            ?: return null
+    operator fun invoke(command: String): GitPush? = extractAll(command).firstOrNull()
 
-        val operators = setOf("&&", "||", ";", "|", ">", "<")
-        val stop = (start + 2 until tokens.size).firstOrNull { tokens[it] in operators } ?: tokens.size
-        val args = tokens.subList(start + 2, stop).map { it.trim('\'', '"') }
+    fun extractAll(command: String): List<GitPush> =
+        SEGMENT_SEPARATOR.split(command).mapNotNull(::parseSegment)
 
-        val forced = args.any {
-            it == "--force" || it == "--force-with-lease" || (it.startsWith("-") && !it.startsWith("--") && 'f' in it)
-        }
-        val positional = args.filterNot { it.startsWith("-") }
+    private fun parseSegment(segment: String): GitPush? {
+        val tokens = segment.trim().split(WHITESPACE).filter { it.isNotEmpty() }
+        val gitIndex = tokens.indexOfFirst { it == "git" || it.endsWith("/git") }
+        val subcommandIndex = if (gitIndex == -1) -1 else findSubcommandIndex(tokens, gitIndex + 1)
+        if (subcommandIndex == -1 || tokens.getOrNull(subcommandIndex) != "push") return null
 
+        val stop = (subcommandIndex + 1 until tokens.size)
+            .firstOrNull { tokens[it].startsWith(">") || tokens[it].startsWith("<") }
+            ?: tokens.size
+        val args = tokens.subList(subcommandIndex + 1, stop).map { it.trim('\'', '"') }
+
+        val positional = extractPositionalArgs(args)
         // Positional order is [remote, refspec...]; without a refspec the target is unprovable.
         val refspecs = positional.drop(1)
+        val forced = args.any(::isForceFlag) || refspecs.any { it.startsWith("+") }
         val targets = refspecs.map { spec ->
-            val ref = spec.substringAfterLast(':')
-            ref.removePrefix("refs/heads/")
+            spec.substringAfterLast(':').removePrefix("+").removePrefix("refs/heads/")
         }
 
         return GitPush(targets = targets, refspecs = refspecs, forced = forced)
+    }
+
+    private fun findSubcommandIndex(tokens: List<String>, startIndex: Int): Int {
+        var i = startIndex
+        while (i < tokens.size && tokens[i].startsWith("-")) {
+            i += if (tokens[i] in GLOBAL_VALUE_FLAGS) 2 else 1
+        }
+        return i
+    }
+
+    private fun extractPositionalArgs(args: List<String>): List<String> {
+        val positional = mutableListOf<String>()
+        var i = 0
+        while (i < args.size) {
+            val arg = args[i]
+            when {
+                arg in PUSH_VALUE_FLAGS -> i += 2
+                arg.startsWith("-") -> i += 1
+                else -> {
+                    positional.add(arg)
+                    i += 1
+                }
+            }
+        }
+        return positional
+    }
+
+    private fun isForceFlag(arg: String): Boolean =
+        arg == "--force" ||
+            arg == "--force-with-lease" ||
+            arg.startsWith("--force-with-lease=") ||
+            (arg.startsWith("-") && !arg.startsWith("--") && 'f' in arg)
+
+    private companion object {
+        val SEGMENT_SEPARATOR = Regex("""&&|\|\||[;|\n]""")
+        val WHITESPACE = Regex("""\s+""")
+        val GLOBAL_VALUE_FLAGS = setOf("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env")
+        val PUSH_VALUE_FLAGS = setOf("-o", "--push-option", "--repo", "--receive-pack", "--exec")
     }
 }

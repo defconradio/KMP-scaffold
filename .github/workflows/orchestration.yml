@@ -124,13 +124,21 @@ jobs:
 
       # GH-600 Domain 6: prove the committed guardrail hook and the consolidation seam
       # behave as documented. A guardrail that is never exercised is not a control.
-      - name: Guardrail hook denies a protected-branch push
+      - name: Guardrail hook denies protected-branch pushes and bypass variants
         run: |
           set -euo pipefail
-          decision="$(echo '{"toolName":"bash","toolArgs":{"command":"git push origin master"}}' \
-            | bash .github/hooks/scripts/pre-tool-policy.sh)"
-          echo "$decision"
-          echo "$decision" | grep -q '"permissionDecision": "deny"'
+          for cmd in \
+            'git push origin master' \
+            'git status && git push origin main' \
+            'git push origin +master' \
+            'git push origin master; echo done' \
+            'git -C /workspace push origin master' \
+            'git push'; do
+            decision="$(printf '{"toolName":"bash","toolArgs":{"command":"%s"}}' "$cmd" \
+              | bash .github/hooks/scripts/pre-tool-policy.sh)"
+            echo "$cmd -> $decision"
+            echo "$decision" | grep -q '"permissionDecision": "deny"'
+          done
 
       - name: Guardrail hook allows a feature-branch push
         run: |

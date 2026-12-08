@@ -23,7 +23,7 @@ control**; the ladder stops before anything that would bypass a review or check.
 - PR timeline: commits, check runs, review threads.
 - Workflow run: **annotations first**. `Invalid workflow file` means the run died *before* starting
   (a startup failure, commonly a reusable-workflow permission mismatch), not that checks are missing.
-- Gradle logs: `--offline` failures, daemon/`-Xmx` limits, `:shared:detect` findings.
+- Gradle logs: `--offline` failures, daemon/`-Xmx` limits, `:shared:detekt` findings.
 - Session/CLI logs (`~/.copilot/session-state/`, `~/.copilot/logs/`).
 - "Expected — Waiting for status to be reported" means the required check was never created: fix the
   workflow that should report it (`build` or `quality-gate / quality-gate`), not the ruleset.

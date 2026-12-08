@@ -27,41 +27,44 @@ data class PreToolUseDecision(
  */
 class EvaluatePreToolUseUseCase(
     private val extractGitPush: ExtractGitPushUseCase = ExtractGitPushUseCase(),
+    private val protectedRefs: Set<String> = DEFAULT_PROTECTED_REFS,
 ) {
 
     private val shellTools = setOf("bash", "powershell")
-    private val protectedRefs = setOf("master", "main")
 
     operator fun invoke(toolName: String, command: String): PreToolUseDecision {
-        val push = if (toolName.lowercase() in shellTools) extractGitPush(command) else null
+        val pushes = if (toolName.lowercase() in shellTools) extractGitPush.extractAll(command) else emptyList()
+        val protectedTarget = pushes.flatMap { it.targets }.firstOrNull { it in protectedRefs }
         return when {
-            push == null -> ALLOW_NO_POLICY
-            push.targets.any { it in protectedRefs } -> denyProtectedRef(push)
-            push.refspecs.isEmpty() -> DENY_UNPROVABLE_TARGET
-            else -> allowFeatureBranch(push)
+            pushes.isEmpty() -> ALLOW_NO_POLICY
+            protectedTarget != null -> denyProtectedRef(protectedTarget)
+            pushes.any { it.refspecs.isEmpty() } -> DENY_UNPROVABLE_TARGET
+            else -> allowFeatureBranch(pushes)
         }
     }
 
-    private fun denyProtectedRef(push: GitPush): PreToolUseDecision {
-        val target = push.targets.first { it in protectedRefs }
+    private fun denyProtectedRef(target: String): PreToolUseDecision = PreToolUseDecision(
+        decision = HookDecision.DENY,
+        reason = "Direct push to protected branch '$target' is blocked by policy. " +
+            "Push a feature branch and open a pull request instead.",
+        rule = DENY_PUSH_TO_PROTECTED_REF,
+    )
+
+    private fun allowFeatureBranch(pushes: List<GitPush>): PreToolUseDecision {
+        val targets = pushes.flatMap { it.targets }.distinct().joinToString(", ")
         return PreToolUseDecision(
-            decision = HookDecision.DENY,
-            reason = "Direct push to protected branch '$target' is blocked by policy. " +
-                "Push a feature branch and open a pull request instead.",
-            rule = DENY_PUSH_TO_PROTECTED_REF,
+            decision = HookDecision.ALLOW,
+            reason = "Feature-branch push to '$targets' allowed; " +
+                "the branch ruleset still gates the default branch.",
+            rule = null,
         )
     }
-
-    private fun allowFeatureBranch(push: GitPush): PreToolUseDecision = PreToolUseDecision(
-        decision = HookDecision.ALLOW,
-        reason = "Feature-branch push to '${push.targets.joinToString(", ")}' allowed; " +
-            "the branch ruleset still gates master.",
-        rule = null,
-    )
 
     companion object {
         const val DENY_PUSH_TO_PROTECTED_REF = "deny-push-to-protected-ref"
         const val DENY_PUSH_WITHOUT_REFSPEC = "deny-push-without-refspec"
+
+        val DEFAULT_PROTECTED_REFS: Set<String> = setOf("master", "main")
 
         val ALLOW_NO_POLICY = PreToolUseDecision(
             HookDecision.ALLOW,

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GH-600 Domain 6 — preToolUse guardrail for KMP-scaffold.
+# GH-600 Domain 6 — preToolUse guardrail for KMP projects.
 #
 # Reads the hook payload on stdin and prints the decision from the same policy the Kotlin
 # EvaluatePreToolUseUseCase encodes (kept in sync by scripts/pre_tool_policy.py):

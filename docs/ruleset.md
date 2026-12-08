@@ -46,10 +46,10 @@ it.
 
 ```bash
 curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
-  https://api.github.com/repos/defconradio/KMP-scaffold/rulesets | python3 -m json.tool
+  https://api.github.com/repos/<owner>/<repo>/rulesets | python3 -m json.tool
 
 curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
-  https://api.github.com/repos/defconradio/KMP-scaffold \
+  https://api.github.com/repos/<owner>/<repo> \
   | python3 -c "import json,sys; r=json.load(sys.stdin); s=r['security_and_analysis']; print('push_protection:', s['secret_scanning_push_protection']['status'])"
 ```
 

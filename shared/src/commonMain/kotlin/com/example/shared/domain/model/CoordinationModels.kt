@@ -108,8 +108,8 @@ data class ConsolidationResult(
  * [com.example.shared.domain.usecase.DetectOwnershipConflictsUseCase].
  */
 fun pathsOverlap(first: String, second: String): Boolean {
-    val left = first.removeSuffix("/**")
-    val right = second.removeSuffix("/**")
+    val left = first.removeSuffix("/**").trimEnd('/')
+    val right = second.removeSuffix("/**").trimEnd('/')
     return isPathPrefix(left, right) || isPathPrefix(right, left)
 }
 

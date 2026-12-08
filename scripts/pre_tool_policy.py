@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GH-600 Domain 6 preToolUse guardrail for KMP-scaffold.
+"""GH-600 Domain 6 preToolUse guardrail for KMP projects.
 
 Reads a hook payload (`toolName`, `toolArgs`, `cwd`, `sessionId`) on stdin, evaluates it
 with the same policy the Kotlin `EvaluatePreToolUseUseCase` encodes, and prints the
@@ -11,6 +11,9 @@ The Kotlin use case is the source of truth and is unit-tested; this script is th
 entry point that CI self-tests (".github/workflows/orchestration.yml"). Keeping the policy
 in Kotlin and the IO here mirrors the Domain 4/5 split (pure slice + thin seam).
 
+Override protected branches per project via `GH600_PROTECTED_REFS` (comma-separated,
+defaults to `master,main`).
+
 Cloud-agent notes: Linux only, cwd is /workspace when the repo is cloned, non-interactive —
 this script never prompts and always exits 0 so a broken hook fails open.
 """
@@ -18,37 +21,77 @@ this script never prompts and always exits 0 so a broken hook fails open.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 
 SHELL_TOOLS = {"bash", "powershell"}
-PROTECTED_REFS = {"master", "main"}
-SHELL_OPERATORS = {"&&", "||", ";", "|", ">", "<"}
-PUSH_RE = re.compile(r"\bgit\s+push\b")
+DEFAULT_PROTECTED_REFS = {"master", "main"}
+SEGMENT_SEPARATOR_RE = re.compile(r"&&|\|\||[;|\n]")
+GLOBAL_VALUE_FLAGS = {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env"}
+PUSH_VALUE_FLAGS = {"-o", "--push-option", "--repo", "--receive-pack", "--exec"}
 
 
-def extract_push(command: str) -> dict | None:
-    """Return push targets/refspecs, or None when the command has no `git push`."""
-    tokens = [tok for tok in re.split(r"\s+", command) if tok]
-    try:
-        git_index = tokens.index("git")
-    except ValueError:
+def protected_refs() -> set[str]:
+    override = os.environ.get("GH600_PROTECTED_REFS", "").strip()
+    if not override:
+        return DEFAULT_PROTECTED_REFS
+    parsed = {ref.strip() for ref in override.split(",") if ref.strip()}
+    return parsed or DEFAULT_PROTECTED_REFS
+
+
+def _parse_segment(segment: str) -> dict | None:
+    tokens = [tok for tok in re.split(r"\s+", segment.strip()) if tok]
+    git_index = next((i for i, tok in enumerate(tokens) if tok == "git" or tok.endswith("/git")), -1)
+    if git_index == -1:
         return None
-    if tokens[git_index + 1 : git_index + 2] != ["push"]:
+
+    idx = git_index + 1
+    while idx < len(tokens) and tokens[idx].startswith("-"):
+        idx += 2 if tokens[idx] in GLOBAL_VALUE_FLAGS else 1
+    if idx >= len(tokens) or tokens[idx] != "push":
         return None
 
-    start = git_index + 2
-    stop = next((i for i in range(start, len(tokens)) if tokens[i] in SHELL_OPERATORS), len(tokens))
+    start = idx + 1
+    stop = next((i for i in range(start, len(tokens)) if tokens[i].startswith((">", "<"))), len(tokens))
     args = [tok.strip("'\"") for tok in tokens[start:stop]]
 
-    forced = any(a == "--force" or a == "--force-with-lease" or (a.startswith("-") and not a.startswith("--") and "f" in a) for a in args)
-    positional = [a for a in args if not a.startswith("-")]
+    positional: list[str] = []
+    i = 0
+    while i < len(args):
+        arg = args[i]
+        if arg in PUSH_VALUE_FLAGS:
+            i += 2
+        elif arg.startswith("-"):
+            i += 1
+        else:
+            positional.append(arg)
+            i += 1
+
     refspecs = positional[1:]  # positional[0] is the remote
-    targets = []
-    for spec in refspecs:
-        ref = spec.split(":")[-1]
-        targets.append(ref.removeprefix("refs/heads/"))
+    forced = any(
+        a == "--force"
+        or a == "--force-with-lease"
+        or a.startswith("--force-with-lease=")
+        or (a.startswith("-") and not a.startswith("--") and "f" in a)
+        for a in args
+    ) or any(spec.startswith("+") for spec in refspecs)
+
+    targets = [
+        spec.split(":")[-1].removeprefix("+").removeprefix("refs/heads/")
+        for spec in refspecs
+    ]
     return {"targets": targets, "refspecs": refspecs, "forced": forced}
+
+
+def extract_pushes(command: str) -> list[dict]:
+    """Return every `git push` invocation in a (possibly chained) shell command."""
+    pushes = []
+    for segment in SEGMENT_SEPARATOR_RE.split(command):
+        parsed = _parse_segment(segment)
+        if parsed is not None:
+            pushes.append(parsed)
+    return pushes
 
 
 def evaluate(payload: dict) -> dict:
@@ -65,27 +108,29 @@ def evaluate(payload: dict) -> dict:
             args = {}
     command = args.get("command", "") if isinstance(args, dict) else ""
 
-    if not command or not PUSH_RE.search(command):
+    if not command:
         return allow("No git push in command.")
 
-    push = extract_push(command)
-    if push is None:
+    pushes = extract_pushes(command)
+    if not pushes:
         return allow("No git push in command.")
 
-    protected = next((t for t in push["targets"] if t in PROTECTED_REFS), None)
+    refs = protected_refs()
+    protected = next((t for push in pushes for t in push["targets"] if t in refs), None)
     if protected:
         return deny(
             f"Direct push to protected branch '{protected}' is blocked by policy. "
             "Push a feature branch and open a pull request instead."
         )
-    if not push["refspecs"]:
+    if any(not push["refspecs"] for push in pushes):
         return deny(
             "git push without a refspec cannot prove the target is not a protected branch. "
             "Push explicitly: git push -u origin <branch>."
         )
+    all_targets = list(dict.fromkeys(t for push in pushes for t in push["targets"]))
     return allow(
-        f"Feature-branch push to '{', '.join(push['targets'])}' allowed; "
-        "the branch ruleset still gates master."
+        f"Feature-branch push to '{', '.join(all_targets)}' allowed; "
+        "the branch ruleset still gates the default branch."
     )
 
 

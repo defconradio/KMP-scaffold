@@ -151,7 +151,7 @@ KMP-scaffold/
 │   ├── plans/gh-600-domain-6-plan.md
 │   ├── GH-600-Domain-6-Guardrails-Accountability-Guide.md   # this guide
 │   ├── ruleset.json                           # enforcing layer (unchanged)
-│   └── ruleset.md *(planned)*                 # control inventory + platform checklist
+│   └── ruleset.md                             # control inventory + platform checklist
 └── shared/src/
     ├── commonMain/kotlin/.../domain/model/GuardrailModels.kt
     ├── commonMain/kotlin/.../domain/usecase/{ExtractGitPush,EvaluatePreToolUse,SelectGuardrailControl}UseCase.kt

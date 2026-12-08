@@ -81,6 +81,26 @@ class GuardrailTest {
 
         val explicit = guardrail("bash", "git push origin HEAD:refs/heads/master")
         assertEquals(HookDecision.DENY, explicit.decision)
+
+        // Guardrail bypass patterns that must all be denied:
+        val chainedAfterGit = guardrail("bash", "git status && git push origin master")
+        assertEquals(HookDecision.DENY, chainedAfterGit.decision)
+
+        val chainedSecondPush = guardrail("bash", "git push origin feat/x && git push origin main")
+        assertEquals(HookDecision.DENY, chainedSecondPush.decision)
+
+        val forceRefspec = guardrail("bash", "git push origin +master")
+        assertEquals(HookDecision.DENY, forceRefspec.decision)
+
+        val attachedOperator = guardrail("bash", "git push origin master; echo done")
+        assertEquals(HookDecision.DENY, attachedOperator.decision)
+
+        val globalFlag = guardrail("bash", "git -C /workspace --no-pager push origin main")
+        assertEquals(HookDecision.DENY, globalFlag.decision)
+
+        // Custom protected branches work generically for any KMP project.
+        val customGuardrail = EvaluatePreToolUseUseCase(protectedRefs = setOf("master", "main", "release"))
+        assertEquals(HookDecision.DENY, customGuardrail("bash", "git push origin release").decision)
     }
 
     @Test

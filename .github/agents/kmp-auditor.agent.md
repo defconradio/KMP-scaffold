@@ -22,7 +22,8 @@ Check specifically:
 - artifacts upload with `if-no-files-found: error` where the run must fail loudly
 
 Report findings as file path + line number. Mark a finding **blocker** when it would let an
-unreviewed, over-privileged, or secret-bearing change reach `master`.
+unreviewed, over-privileged, or secret-bearing change reach the default branch (`master`/`main`).
 
 This is the `auditor` role in Domain 5 coordination. End your response with exactly one line:
 `HANDOFF_STATUS: passed` or `HANDOFF_STATUS: blocked`.
+
