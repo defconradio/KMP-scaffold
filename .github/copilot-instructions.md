@@ -8,7 +8,7 @@ This repository is a production-ready Kotlin Multiplatform (KMP) scaffold with C
     - `domain/`: Pure Kotlin business logic (entities, use cases, repository interfaces). No UI, DI, or platform framework dependencies.
     - `data/`: Network clients (Ktor 3.6.2 — CIO on Android/JVM, Darwin on iOS, JS on Wasm), persistence (`datastore-preferences-core`), DTOs, and repository implementations.
     - `presentation/`: MVVM state holders (`ViewModel` via JetBrains Lifecycle, `StateFlow<UiState>`, `Channel`-backed one-off events), type-safe `@Serializable` navigation (`presentation/navigation/`), theme (`presentation/ui/theme/`), and screens (`presentation/ui/screens/`).
-    - `di/`: Dependency injection modules using Koin 4.0.0 (`KoinModule.kt`, `NetworkModule.kt`, `platformModule`), with `viewModelOf(...)` and `koinViewModel()`.
+    - `di/`: Dependency injection modules using Koin 4.1.1 (`KoinModule.kt`, `NetworkModule.kt`, `platformModule`), with `viewModelOf(...)` and `koinViewModel()`.
   - `composeApp/`: Wasm (Web) Compose Multiplatform executable launcher (`wasmJsMain/kotlin/main.kt`).
   - `androidApp/`: Android application launcher (`AndroidApp.kt`, `MainActivity.kt`), R8/ProGuard config, and lint enforcement.
   - `iosApp/`: SwiftUI host wrapping `Shared.xcframework`.
