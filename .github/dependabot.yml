@@ -13,16 +13,14 @@ updates:
       - dependencies
     commit-message:
       prefix: "chore(deps)"
-    # Coupled KMP / Android toolchain dependencies must be upgraded together because they share
-    # AGP/compileSdk metadata, Kotlin ABI, and Wasm lockfile constraints.
+    # Coupled KMP / Android toolchain dependencies (AGP, Kotlin, KSP, Compose Multiplatform,
+    # JetBrains Lifecycle/Navigation, AndroidX, and kotlinx-*) must be upgraded together in a
+    # coordinated PR because they share AGP/compileSdk AAR metadata ceilings, Kotlin compiler
+    # ABI ceilings, and Wasm yarn.lock regeneration (`./gradlew kotlinWasmUpgradeYarnLock`),
+    # which Dependabot cannot run. See docs/plans/gh-600-domain-4-plan.md.
     #
-    # Dependabot remains active for standalone Gradle libraries and GitHub Actions.
-    # The rules below are NOT a blanket ignore. Each entry names a dependency whose published
-    # metadata declares `androidGradlePluginVersion >= 9.1` and/or requires `compileSdk >= 37`,
-    # which AGP 8.10.1 / compileSdk 36 cannot satisfy. Without them Dependabot keeps re-raising
-    # PRs that are permanently red and re-burns CI on every refresh. Everything that *is*
-    # compatible with the current toolchain stays enabled, so the dependency-review signal the
-    # GH-600 Domain 4 gate is built on is preserved.
+    # Dependabot remains active for standalone Gradle libraries (Koin, Ktor, Napier, Detekt,
+    # JUnit, etc.) and GitHub Actions.
     # The rules below are NOT a blanket ignore. Each entry names a dependency whose published
     # metadata declares `androidGradlePluginVersion >= 9.1` and/or requires `compileSdk >= 37`,
     # which AGP 8.10.1 / compileSdk 36 cannot satisfy. Without them Dependabot keeps re-raising
@@ -32,7 +30,7 @@ updates:
     ignore:
       # The AGP plugins themselves. AGP 9.x hard-fails below Gradle 9.6.0 and forces
       # Kotlin 2.5.x / compileSdk >= 37, so it is tracked as a migration plan instead.
-      # See docs/plans/agp9-migration-plan.md.
+      # See docs/plans/gh-600-domain-4-plan.md.
       - dependency-name: "com.android.application"
         versions: ["9.x"]
       - dependency-name: "com.android.library"
