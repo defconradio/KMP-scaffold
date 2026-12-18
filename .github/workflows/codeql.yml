@@ -54,16 +54,8 @@ jobs:
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
-          # Compile shared, Android, and Wasm Kotlin sources without running browser packaging.
-          build-mode: manual
-
-      - name: Build Kotlin sources for analysis
-        run: |
-          ./gradlew :shared:compileKotlinJvm \
-                    :androidApp:compileDebugKotlin \
-                    :composeApp:compileKotlinWasmJs \
-                    --no-daemon --max-workers=2 \
-                    -Dorg.gradle.jvmargs="-Xmx3g" -Dkotlin.daemon.jvmargs="-Xmx2g"
+          # Keep CodeQL autobuild enabled so its Kotlin analysis is not skipped.
+          build-mode: autobuild
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@v4
