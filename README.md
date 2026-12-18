@@ -34,13 +34,14 @@ A production-ready Kotlin Multiplatform scaffold designed for scalability, featu
 ## 🚀 Key Features
 
 *   **Architecture:** Clean Architecture + MVVM (Model-View-ViewModel)
-*   **Dependency Injection:** [Koin](https://insert-koin.io/) (v4.1.1)
+*   **UI & State:** Compose Multiplatform (v1.11.1), JetBrains Lifecycle (v2.10.0)
+*   **Dependency Injection:** [Koin](https://insert-koin.io/) (v4.2.2)
 *   **Networking:** [Ktor](https://ktor.io/) (v3.6.2) with ContentNegotiation & Serialization
 *   **Logging:** [Napier](https://github.com/AAkira/Napier) (v2.7.1)
 *   **Resources:** [JetBrains Compose Multiplatform Resources](https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-resources.html) (Shared Strings, Images, Fonts)
 *   **Persistence:** [AndroidX DataStore](https://developer.android.com/topic/libraries/architecture/datastore) (Preferences)
 *   **Navigation:** [JetBrains Compose Navigation](https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-navigation.html)
-*   **Targets:** Android, iOS, JVM (Desktop), Wasm (Web)
+*   **Targets:** Android, iOS device and Apple Silicon simulator, JVM (Desktop), Wasm (Web)
 
 ## 📂 Project Structure
 
@@ -54,15 +55,18 @@ shared/src/commonMain/kotlin/com/example/shared/
 └── presentation/       # UI State Holders (ViewModels, StateFlow)
 
 shared/src/commonMain/composeResources/
-├── drawable/           # Shared Images (SVG/XML)
+├── drawable/           # Shared Images (PNG/SVG/XML)
 ├── values/             # Shared Strings & Colors
 ```
 
+The sample avocado and pepper logo PNGs were generated from emoji assets sourced from
+[emoji.aranja.com](https://emoji.aranja.com/).
+
 ## 🛠️ Tech Stack & Configuration
 
-*   **Kotlin:** 2.1.20
+*   **Kotlin:** 2.4.21
 *   **Java:** JDK 21 (Toolchain enforced)
-*   **Build System:** Gradle + Version Catalog (`libs.versions.toml`) + Default KMP Hierarchy Template
+*   **Build System:** Gradle 9.9.4 + Version Catalog (`libs.versions.toml`) + Default KMP Hierarchy Template
 
 ### Libraries Included:
 1.  **Koin:** Pre-configured `initKoin`, `platformModule`, and `networkModule` for cross-platform DI.
@@ -83,7 +87,7 @@ shared/src/commonMain/composeResources/
 - **Chromium for Wasm Karma Tests:** Set `CHROME_BIN` so `wasmJsBrowserTest` can launch headless Chromium/Chrome:
 ```bash
 export CHROME_BIN=$(which chromium || which chromium-browser || which google-chrome)
-./gradlew kotlinUpgradeYarnLock --no-daemon && ./gradlew clean build --no-daemon
+./gradlew kotlinWasmUpgradeYarnLock --no-daemon && ./gradlew clean build --no-daemon
 ```
 Or run only Wasm tests:
 ```bash

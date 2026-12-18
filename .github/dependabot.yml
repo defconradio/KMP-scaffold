@@ -13,6 +13,20 @@ updates:
       - dependencies
     commit-message:
       prefix: "chore(deps)"
+    # Coupled KMP / Android toolchain dependencies must be upgraded together because they share
+    # AGP/compileSdk metadata, Kotlin ABI, and Wasm lockfile constraints.
+    #
+    # Dependabot remains active for standalone Gradle libraries and GitHub Actions.
+    ignore:
+      - dependency-name: "com.android.application"
+      - dependency-name: "com.android.library"
+      - dependency-name: "org.jetbrains.kotlin.*"
+      - dependency-name: "com.google.devtools.ksp"
+      - dependency-name: "org.jetbrains.compose"
+      - dependency-name: "org.jetbrains.compose.*"
+      - dependency-name: "org.jetbrains.androidx.*"
+      - dependency-name: "androidx.*"
+      - dependency-name: "org.jetbrains.kotlinx:*"
     # Batch the routine Gradle bumps into one PR; major-version bumps still get
     # their own PR because they are the ones worth reviewing individually.
     groups:

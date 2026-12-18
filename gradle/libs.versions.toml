@@ -1,19 +1,19 @@
 [versions]
 agp = "8.10.1"
-jetbrainsLifecycle = "2.9.0"
+jetbrainsLifecycle = "2.10.0"
 biometric = "1.2.0-alpha05"
 coil3 = "3.1.0"
 datastorePreferences = "1.1.7"
-kotlin = "2.3.21" # Unlocks Ktor 3.6.x (metadata 2.3.0); minimal 2.3.x jump
+kotlin = "2.4.21" # Latest Kotlin 2.4.x compatible with AGP 8.10.1
 ksp = "2.3.15"
 
 coreKtx = "1.16.0"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
-kotlinxCoroutines = "1.10.2"
+kotlinxCoroutines = "1.11.0"
 kotlinxDatetime = "0.6.2"
-kotlinxSerializationJson = "1.8.1"
+kotlinxSerializationJson = "1.11.0"
 ktorClientCore = "3.6.2" # Stable Ktor with Wasm support
 ktorClientWebsockets = "3.6.2"
 ktorClientDarwin = "3.6.2" # iOS Ktor engine
@@ -21,18 +21,24 @@ ktorClientJs = "3.6.2" # JS/Wasm Ktor engine
 lifecycleRuntimeKtx = "2.9.1"
 activityCompose = "1.10.1"
 composeBom = "2025.05.00"
-composeMultiplatform = "1.8.0" # JetBrains Compose plugin version
+composeMultiplatform = "1.11.1" # Last Compose Multiplatform line compatible with AGP 8.x
+composeMaterial3 = "1.9.0"
 jna = "5.17.0"
 materialIconsCore = "1.7.3"
 materialIconsExtended = "1.7.8"
-jetbrainsNavigation = "2.9.0"
-koin = "4.1.1"
+jetbrainsNavigation = "2.9.2"
+koin = "4.2.2"
 napier = "2.7.1"
 detekt = "1.23.8"
-composeRules = "0.4.22"
+composeRules = "0.7.0"
 
 [libraries]
 compose-rules-detekt = { module = "io.nlopez.compose.rules:detekt", version.ref = "composeRules" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMaterial3" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastorePreferences" }
@@ -90,6 +96,6 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
-graalvm-native-image = { id = "org.graalvm.buildtools.native", version = "0.10.1" }
+graalvm-native-image = { id = "org.graalvm.buildtools.native", version = "1.1.21" }
 jetbrains-compose = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }

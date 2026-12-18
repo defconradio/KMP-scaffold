@@ -27,6 +27,7 @@ app/build/
 *.jks
 keystore.properties
 signing.properties
+.env
 
 # --- IDEs / Editors ---
 .idea/
