@@ -59,9 +59,6 @@ shared/src/commonMain/composeResources/
 ├── values/             # Shared Strings & Colors
 ```
 
-The sample avocado and pepper logo PNGs were generated from emoji assets sourced from
-[emoji.aranja.com](https://emoji.aranja.com/).
-
 ## 🛠️ Tech Stack & Configuration
 
 *   **Kotlin:** 2.4.21
