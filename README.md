@@ -1,6 +1,7 @@
 # Kotlin Multiplatform (KMP) MVVM Scaffold
 
-![CI](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml/badge.svg)](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml) [![build](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml/badge.svg?job=build)](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml?query=branch%3Amaster) [![ios-compile](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml/badge.svg?job=ios-compile)](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml?query=branch%3Amaster) [![quality-gate](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml/badge.svg?job=quality-gate)](https://github.com/defconradio/KMP-scaffold/actions/workflows/ci.yml?query=branch%3Amaster) [![CodeQL](https://github.com/defconradio/KMP-scaffold/actions/workflows/codeql.yml/badge.svg)](https://github.com/defconradio/KMP-scaffold/actions/workflows/codeql.yml)
+
 
 A production-ready Kotlin Multiplatform scaffold designed for scalability, featuring **Clean Architecture**, **MVVM**, and modern KMP libraries. This is the baseline scaffold; `apagar-org` builds the production app on top of it. It implements all six domains of the **GH-600 Agentic AI Systems** study guide. Reference study guide: [GH-600 Public Study Guide gist](https://gist.github.com/defconradio/e4941d7577cbd1e2a1b0ccf346515f74).
 
@@ -8,12 +9,12 @@ A production-ready Kotlin Multiplatform scaffold designed for scalability, featu
 
 | Domain | Status | Repository evidence |
 |---|---|---|
-| **Domain 1: Prepare Agent Architecture and SDLC Processes** | ✅ Implemented | [Copilot instructions](.github/copilot-instructions.md), [KMP instructions](.github/instructions/kmp-architecture.instructions.md), [PR template](.github/pull_request_template.md), [CI workflow](.github/workflows/ci.yml), [Domain 1 guide](docs/GH-600-Domain-1-SDLC-Guide.md) |
-| **Domain 2: Implement Tool Use and Environment Interaction** | ✅ Implemented | [Implementer agent](.github/agents/kmp-implementer.agent.md), [Reviewer agent](.github/agents/kmp-reviewer.agent.md), [Use-case skill](.github/skills/new-usecase/SKILL.md), [KMP debugging skill](.github/skills/kmp-gradle-debugging/SKILL.md), [Cloud setup](.github/workflows/copilot-setup-steps.yml), [Domain 2 guide](docs/GH-600-Domain-2-Tools-Environment-Guide.md), [Domain 2 plan](docs/plans/gh-600-domain-2-plan.md) |
-| **Domain 3: Manage Memory, State, and Execution** | ✅ Implemented | [State instructions](.github/instructions/state-persistence.instructions.md), [Session recovery skill](.github/skills/session-state-recovery/SKILL.md), [Durable handoff workflow](.github/workflows/durable-state.yml), [SDK examples](docs/examples/sdk-session-persistence.md), [Domain 3 guide](docs/GH-600-Domain-3-Memory-State-Guide.md), [Domain 3 plan](docs/plans/gh-600-domain-3-plan.md) |
-| **Domain 4: Evaluation, Error Analysis, and Tuning** | ✅ Implemented | [Quality gate action](.github/actions/evaluate/action.yml), [reusable gate workflow](.github/workflows/quality-gate.yml), [CodeQL](.github/workflows/codeql.yml), [Dependabot](.github/dependabot.yml), [detekt config](config/detekt/detekt.yml), [eval instructions](.github/instructions/evaluation-tuning.instructions.md), [triage skill](.github/skills/root-cause-triage/SKILL.md), [Domain 4 guide](docs/GH-600-Domain-4-Evaluation-Guide.md), [Domain 4 plan](docs/plans/gh-600-domain-4-plan.md) |
-| **Domain 5: Orchestrate Multi-Agent Coordination** | ✅ Implemented | [Orchestration workflow](.github/workflows/orchestration.yml), [Orchestrator agent](.github/agents/coordination-orchestrator.agent.md), [Coordination instructions](.github/instructions/multi-agent-coordination.instructions.md), [Handoff skill](.github/skills/multi-agent-handoff/SKILL.md), [Coordination slice](shared/src/commonMain/kotlin/com/example/shared/domain/model/CoordinationModels.kt), [Consolidation seam](scripts/consolidate_handoffs.py), [Domain 5 guide](docs/GH-600-Domain-5-Multi-Agent-Guide.md), [Domain 5 plan](docs/plans/gh-600-domain-5-plan.md) |
-| **Domain 6: Implement Guardrails and Accountability** | ✅ Implemented | [Hook policy](.github/hooks/pre-tool-policy.json), [Push guardrail](.github/hooks/scripts/pre-tool-policy.sh), [Activity observer](.github/hooks/scripts/post-tool-observe.sh), [Auditor agent](.github/agents/kmp-auditor.agent.md), [Guardrails instructions](.github/instructions/guardrails-accountability.instructions.md), [Recovery skill](.github/skills/stalled-agent-recovery/SKILL.md), [Guardrail slice](shared/src/commonMain/kotlin/com/example/shared/domain/model/GuardrailModels.kt), [Control inventory](docs/ruleset.md), [Domain 6 guide](docs/GH-600-Domain-6-Guardrails-Accountability-Guide.md), [Domain 6 plan](docs/plans/gh-600-domain-6-plan.md) |
+| **Domain 1: Prepare Agent Architecture and SDLC Processes** | Implemented | [Copilot instructions](.github/copilot-instructions.md), [KMP instructions](.github/instructions/kmp-architecture.instructions.md), [PR template](.github/pull_request_template.md), [CI workflow](.github/workflows/ci.yml), [Domain 1 guide](docs/GH-600-Domain-1-SDLC-Guide.md) |
+| **Domain 2: Implement Tool Use and Environment Interaction** | Implemented | [Implementer agent](.github/agents/kmp-implementer.agent.md), [Reviewer agent](.github/agents/kmp-reviewer.agent.md), [Use-case skill](.github/skills/new-usecase/SKILL.md), [KMP debugging skill](.github/skills/kmp-gradle-debugging/SKILL.md), [Cloud setup](.github/workflows/copilot-setup-steps.yml), [Domain 2 guide](docs/GH-600-Domain-2-Tools-Environment-Guide.md), [Domain 2 plan](docs/plans/gh-600-domain-2-plan.md) |
+| **Domain 3: Manage Memory, State, and Execution** | Implemented | [State instructions](.github/instructions/state-persistence.instructions.md), [Session recovery skill](.github/skills/session-state-recovery/SKILL.md), [Durable handoff workflow](.github/workflows/durable-state.yml), [SDK examples](docs/examples/sdk-session-persistence.md), [Domain 3 guide](docs/GH-600-Domain-3-Memory-State-Guide.md), [Domain 3 plan](docs/plans/gh-600-domain-3-plan.md) |
+| **Domain 4: Evaluation, Error Analysis, and Tuning** | Implemented | [Quality gate action](.github/actions/evaluate/action.yml), [reusable gate workflow](.github/workflows/quality-gate.yml), [CodeQL](.github/workflows/codeql.yml), [Dependabot](.github/dependabot.yml), [detekt config](config/detekt/detekt.yml), [eval instructions](.github/instructions/evaluation-tuning.instructions.md), [triage skill](.github/skills/root-cause-triage/SKILL.md), [Domain 4 guide](docs/GH-600-Domain-4-Evaluation-Guide.md), [Domain 4 plan](docs/plans/gh-600-domain-4-plan.md) |
+| **Domain 5: Orchestrate Multi-Agent Coordination** | Implemented | [Orchestration workflow](.github/workflows/orchestration.yml), [Orchestrator agent](.github/agents/coordination-orchestrator.agent.md), [Coordination instructions](.github/instructions/multi-agent-coordination.instructions.md), [Handoff skill](.github/skills/multi-agent-handoff/SKILL.md), [Coordination slice](shared/src/commonMain/kotlin/com/example/shared/domain/model/CoordinationModels.kt), [Consolidation seam](scripts/consolidate_handoffs.py), [Domain 5 guide](docs/GH-600-Domain-5-Multi-Agent-Guide.md), [Domain 5 plan](docs/plans/gh-600-domain-5-plan.md) |
+| **Domain 6: Implement Guardrails and Accountability** | Implemented | [Hook policy](.github/hooks/pre-tool-policy.json), [Push guardrail](.github/hooks/scripts/pre-tool-policy.sh), [Activity observer](.github/hooks/scripts/post-tool-observe.sh), [Auditor agent](.github/agents/kmp-auditor.agent.md), [Guardrails instructions](.github/instructions/guardrails-accountability.instructions.md), [Recovery skill](.github/skills/stalled-agent-recovery/SKILL.md), [Guardrail slice](shared/src/commonMain/kotlin/com/example/shared/domain/model/GuardrailModels.kt), [Control inventory](docs/ruleset.md), [Domain 6 guide](docs/GH-600-Domain-6-Guardrails-Accountability-Guide.md), [Domain 6 plan](docs/plans/gh-600-domain-6-plan.md) |
 
 ### Domain 1–6 Todo / Roadmap
 
@@ -31,7 +32,7 @@ A production-ready Kotlin Multiplatform scaffold designed for scalability, featu
 - [x] Multi-agent orchestration: disjoint-ownership matrix, `needs` consolidation, durable handoff artifacts, and the coordination Kotlin slice (Domain 5)
 - [x] Repository hooks (preToolUse push guardrail + postToolUse observer), guardrail Kotlin slice, recovery skill, control inventory, and a CI hook self-test (Domain 6)
 
-## 🚀 Key Features
+## Key Features
 
 *   **Architecture:** Clean Architecture + MVVM (Model-View-ViewModel)
 *   **UI & State:** Compose Multiplatform (v1.11.1), JetBrains Lifecycle (v2.10.0)
@@ -43,7 +44,7 @@ A production-ready Kotlin Multiplatform scaffold designed for scalability, featu
 *   **Navigation:** [JetBrains Compose Navigation](https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-navigation.html)
 *   **Targets:** Android, iOS device and Apple Silicon simulator, JVM (Desktop), Wasm (Web)
 
-## 📂 Project Structure
+## Project Structure
 
 The `shared` module is organized following Clean Architecture principles:
 
@@ -59,7 +60,7 @@ shared/src/commonMain/composeResources/
 ├── values/             # Shared Strings & Colors
 ```
 
-## 🛠️ Tech Stack & Configuration
+## Tech Stack & Configuration
 
 *   **Kotlin:** 2.4.21
 *   **Java:** JDK 21 (Toolchain enforced)
@@ -71,7 +72,7 @@ shared/src/commonMain/composeResources/
 3.  **Napier:** Initialized via `initLogger()` on Android, iOS, and Wasm for cross-platform logging.
 4.  **Compose Resources:** Type-safe access to resources via `com.example.shared.resources.Res`.
 
-## 🏗️ How to Build
+## How to Build
 
 ### 1. Build Shared Module
 ```bash
@@ -96,7 +97,7 @@ Or build without Wasm browser tasks:
 ./gradlew build -x wasmJsBrowserTest -x wasmJsBrowserDistribution
 ```
 
-## 📱 Running the Apps
+## Running the Apps
 
 ### 1. Run Android App
 ```bash
@@ -126,7 +127,7 @@ python3 scripts/serve_wasm.py
 python3 scripts/serve_wasm.py --prod
 ```
 
-## 🍏 Building and Running the iOS App
+## Building and Running the iOS App
 
 To build the iOS XCFramework and prepare all required files for Xcode (requires macOS):
 
@@ -143,7 +144,7 @@ To build the iOS XCFramework and prepare all required files for Xcode (requires 
 
 4. Open your Xcode project in `iosApp/`, link `iosApp/Frameworks/Shared.xcframework`, and build/run.
 
-## 💡 Usage Examples
+## Usage Examples
 
 ### Dependency Injection (Koin)
 ```kotlin
@@ -169,6 +170,6 @@ Napier.d("Network request started", tag = "NetworkLayer")
 Napier.e("Error parsing JSON", throwable = error)
 ```
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
