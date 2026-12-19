@@ -26,7 +26,7 @@ control**; the ladder stops before anything that would bypass a review or check.
 - Gradle logs: `--offline` failures, daemon/`-Xmx` limits, `:shared:detekt` findings.
 - Session/CLI logs (`~/.copilot/session-state/`, `~/.copilot/logs/`).
 - "Expected — Waiting for status to be reported" means the required check was never created: fix the
-  workflow that should report it (`build` or `quality-gate / quality-gate`), not the ruleset.
+  workflow that should report it (`build`, `quality-gate / quality-gate`, or `ios-compile`), not the ruleset.
 
 ## 3. Escalate correctly
 

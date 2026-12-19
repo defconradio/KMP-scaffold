@@ -37,6 +37,9 @@
           },
           {
             "context": "quality-gate / quality-gate"
+          },
+          {
+            "context": "ios-compile"
           }
         ]
       }
