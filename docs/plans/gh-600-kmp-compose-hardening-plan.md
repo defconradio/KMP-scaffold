@@ -33,7 +33,9 @@
 2. **Add Android Lint & Android unit tests to CI (`.github/workflows/ci.yml`):**
    - Run `./gradlew :androidApp:lintDebug :androidApp:testDebugUnitTest` in the `build` job so `lint { abortOnError = true }` in `androidApp/build.gradle.kts` is actually enforced on every PR.
 3. **Add iOS compilation check (optional / cost-controlled):**
-   - Add an `ios-compile` job on `macos-latest` triggered on `push` to `master` (or PRs touching `shared/src/iosMain/**`, `shared/src/commonMain/**`, or `iosApp/**`) running `./gradlew :shared:compileKotlinIosSimulatorArm64` to catch iOS-only breakages early.
+   - Add an `ios-compile` job running `./gradlew :shared:compileKotlinIosArm64 :shared:compileKotlinIosSimulatorArm64`.
+     *Delivered on `ubuntu-latest` on every PR (see `docs/ruleset.md`); Kotlin/Native cross-compiles the
+     Apple targets from Linux, so the original `macos-latest` + `push`-only design was unnecessary.*
 
 ### Phase 2: Domain 4 — Compose Static Analysis & Multi-Module Detekt Coverage
 1. **Add Compose Detekt ruleset (`io.nlopez.compose.rules:detekt`):**
@@ -69,7 +71,7 @@
 
 ## Multiplatform & Security Risks
 - **Detekt + Compose rules compatibility:** Verify `io.nlopez.compose.rules:detekt` matches the Detekt version in `gradle/libs.versions.toml` and Kotlin 2.3.21.
-- **CI runtime budget:** Adding `:androidApp:lintDebug` and `macos-latest` iOS compilation increases CI minutes; keep iOS check scoped or path-filtered if needed.
+- **CI runtime budget:** Adding `:androidApp:lintDebug` and iOS compilation increases CI minutes; keep the iOS check scoped or path-filtered if needed.
 - **MCP allowlist:** Confirm exact tool names exported by `@modelcontextprotocol/server-github` before restricting `.github/mcp.json` so agent PR/issue reads do not break.
 
 ---

@@ -129,8 +129,9 @@ When bootstrapping Domain 1 in any repository, establish this uniform layout:
   Evidence on every PR.
 * **CI (`.github/workflows/ci.yml`):** least-privilege `contents: read` and
   `concurrency: cancel-in-progress: true`.
-* **Status Check Gate:** `build` — enforced by `docs/ruleset.json`.
-  (`build-and-test-wasm` is an apagar-org gate; this scaffold keeps a single job.)
+* **Status Check Gates:** `build`, `quality-gate / quality-gate`, and `ios-compile` (Kotlin/Native
+  Apple targets) — enforced by `docs/ruleset.json`. (`build-and-test-wasm` is an apagar-org gate;
+  this scaffold has no Vercel deploy.)
 
 ---
 
@@ -216,6 +217,6 @@ Copy and paste the `.github/pull_request_template.md` content into the PR descri
    - Restrict deletions
    - Block force pushes
    - Require a pull request before merging (1 review, dismiss stale approvals, require last push approval)
-   - Require status checks to pass (`build` here;
+   - Require status checks to pass (`build`, `quality-gate / quality-gate`, and `ios-compile` here;
      `build-and-test-wasm` for apagar-org, `validate-chilldkg` for `bip-frost-dkg`)
 6. Save changes.

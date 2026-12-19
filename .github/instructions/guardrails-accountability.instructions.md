@@ -5,7 +5,7 @@ applyTo: "{.github/hooks/**,.github/workflows/**,scripts/pre_tool_policy.py,shar
 
 - **Layer the controls; never trust one.** Instructions guide, tool lists limit, hooks intercept,
   workflows validate, rulesets enforce, audit logs record. This scaffold's ruleset already enforces
-  `build` and `quality-gate / quality-gate` with no bypass actors — do not weaken it to unblock a PR.
+  `build`, `quality-gate / quality-gate`, and `ios-compile` with no bypass actors — do not weaken it to unblock a PR.
 - **Hooks fail open — the ruleset is the hard control.** A `preToolUse` hook that errors or returns
   nothing lets the tool run. Any hook here exits 0 and prints
   `{"permissionDecision": "allow|deny", "permissionDecisionReason": "..."}`; `ask` is never emitted

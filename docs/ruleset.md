@@ -10,7 +10,7 @@ it.
 
 | Control | File | Type | Status |
 |---|---|---|---|
-| Required checks `build` + `quality-gate / quality-gate` | [`ruleset.json`](./ruleset.json) | preventive | ✅ applied to `master` |
+| Required checks `build` + `quality-gate / quality-gate` + `ios-compile` | [`ruleset.json`](./ruleset.json) | preventive | ✅ applied to `master` |
 | 1 approving review, stale dismissal, last-push approval, thread resolution | [`ruleset.json`](./ruleset.json) | preventive | ✅ applied |
 | No bypass actors (`bypass_actors: []`) | [`ruleset.json`](./ruleset.json) | preventive | ✅ applied |
 | Deletion / non-fast-forward protection | [`ruleset.json`](./ruleset.json) | preventive | ✅ applied |

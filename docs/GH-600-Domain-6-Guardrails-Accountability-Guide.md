@@ -18,7 +18,7 @@ Each layer answers exactly one question:
 | Tool lists | What can it touch at all? | `tools:` frontmatter in `.github/agents/*.agent.md` |
 | Hooks | Can this one action be intercepted? | `.github/hooks/*.json` + `EvaluatePreToolUseUseCase` |
 | Workflows | Did the change pass validation? | `ci.yml`, `quality-gate.yml`, `codeql.yml`, `orchestration.yml` |
-| Rulesets | May it reach `master`? | `docs/ruleset.json` (`build`, `quality-gate / quality-gate`, no bypass) |
+| Rulesets | May it reach `master`? | `docs/ruleset.json` (`build`, `quality-gate / quality-gate`, `ios-compile`, no bypass) |
 | Audit logs | Who did what, when? | PR timeline, workflow logs, audit-log events |
 
 **Policy vs guidance:** instructions *guide*, tool lists *limit*, hooks *intercept*, workflows
@@ -50,7 +50,7 @@ at.
 ## 3. GitHub as the Control Plane
 
 - Issues define work · branches isolate · PRs review · checks validate.
-- **Ruleset:** `docs/ruleset.json` requires `build` and `quality-gate / quality-gate`, 1 approving
+- **Ruleset:** `docs/ruleset.json` requires `build`, `quality-gate / quality-gate`, and `ios-compile`, 1 approving
   review, stale dismissal, last-push approval, review-thread resolution, and restricts bypass to
   **Repository admin only** (`actor_id: 5`, `RepositoryRole`).
 - **Workflow approval:** when Copilot pushes workflow changes, the run waits for **"Approve and run
